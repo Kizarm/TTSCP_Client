@@ -11,7 +11,7 @@ SECTIONS {
     . = ALIGN (8);    /* zarovnání příští sekce na 4 byty (celkem zbytečné) */
     *(.data.rel.ro*)
     *(.rodata*)       /* .rodata* - stejně jako .text*, ale pro const proměnné (data) (-fdata-sections) */
-    . = ALIGN (8);
+    . = ALIGN (4096);
     *(.text*)         /* gcc pojmenovává sekce s kódem jako .text, pokud je použito -ffunction-sections,
                          pak bude každá funkce v jiné sekci s názvy .text.jmeno_funkce, proto ta * na konci */
     . = ALIGN (8);
@@ -19,11 +19,11 @@ SECTIONS {
     . = ALIGN (8);
     *(.bss*)          /* .bss*  - stejně jako .text*, ale pro proměnné (data inicializovaná na 0) */
     *(COMMON*)
-    *(.note.*)
     relocate_end = .; /* konec dat v sekci .relocate - podle toho se např. nějak určí hodnota SP  */
     end = .;
   } > ram         /* tady je řečeno, že to má být v ram   */
   /DISCARD/ : {
+    *(.note.*)
     *(.rela*)
     *(.dynamic)
     *(.eh*)
